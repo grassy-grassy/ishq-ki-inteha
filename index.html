@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Love — May</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inria+Sans:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Upright:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #20253a;
+    --midnight-deep: #161a2c;
+    --midnight-soft: #2a2f47;
+    --blush: #C8005A;
+    --blush-soft: rgba(200, 0, 90, 0.15);
+    --teal: #05545a;
+    --teal-pale: #D5f4f7;
+    --teal-mist: #ecfafb;
+    --moon: #f4ecd8;
+    --moon-glow: #fff7e0;
+    --moon-shadow: #1a1d2e;
+    --whisper: rgba(244, 236, 216, 0.6);
+    --hush: rgba(244, 236, 216, 0.35);
+    --line: rgba(244, 236, 216, 0.12);
+    --line-soft: rgba(244, 236, 216, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight-deep);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(200, 0, 90, 0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 80%, rgba(5, 84, 90, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 50% 0%, rgba(244, 236, 216, 0.04) 0%, transparent 60%);
+    color: var(--moon);
+    font-family: 'Inria Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .stars::before, .stars::after {
+    content: '';
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--moon);
+    border-radius: 50%;
+    box-shadow:
+      127px 89px 0 0 rgba(244,236,216,0.4), 243px 412px 0 0 rgba(244,236,216,0.3),
+      512px 178px 0 0 rgba(244,236,216,0.5), 891px 623px 0 0 rgba(244,236,216,0.25),
+      1024px 89px 0 0 rgba(244,236,216,0.4), 378px 712px 0 0 rgba(244,236,216,0.35),
+      78px 534px 0 0 rgba(244,236,216,0.3), 678px 234px 0 0 rgba(244,236,216,0.45),
+      834px 412px 0 0 rgba(244,236,216,0.3), 189px 234px 0 0 rgba(244,236,216,0.4),
+      567px 567px 0 0 rgba(244,236,216,0.35), 923px 312px 0 0 rgba(244,236,216,0.3),
+      234px 89px 0 0 rgba(244,236,216,0.45), 412px 845px 0 0 rgba(244,236,216,0.3),
+      756px 723px 0 0 rgba(244,236,216,0.4), 89px 412px 0 0 rgba(244,236,216,0.25),
+      623px 89px 0 0 rgba(244,236,216,0.5), 345px 478px 0 0 rgba(244,236,216,0.3),
+      1124px 489px 0 0 rgba(244,236,216,0.35), 478px 145px 0 0 rgba(244,236,216,0.3);
+    animation: shimmer 8s ease-in-out infinite;
+  }
+  .stars::after { animation-delay: -4s; transform: translate(120px, 200px); }
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 70px 40px 100px;
+  }
+
+  /* ───── HEADER ───── */
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .header-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    opacity: 0.5;
+  }
+  .header-ornament .line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, #e8dfc8, transparent);
+  }
+  .header-ornament .star {
+    color: var(--blush);
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+
+  .eyebrow {
+    font-family: 'Cormorant Upright', serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--whisper);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--moon);
+    margin-bottom: 18px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--blush);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 18px;
+    color: var(--whisper);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* ───── MOON TRACKER ───── */
+  .moon-tracker {
+    margin: 50px auto 0;
+    max-width: 540px;
+    padding: 32px 12px 28px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .moons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 0 14px;
+  }
+
+  .moon-thread {
+    position: absolute;
+    top: 50%;
+    left: 38px; right: 38px;
+    height: 1px;
+    background: linear-gradient(90deg,
+      var(--line-soft) 0%, var(--line) 50%, var(--line-soft) 100%);
+    z-index: 0;
+  }
+
+  .moon-phase {
+    position: relative;
+    z-index: 1;
+    width: 50px; height: 50px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    transition: all 0.5s ease;
+  }
+  .moon-phase svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 8px rgba(244, 236, 216, 0.15));
+    transition: filter 0.6s ease;
+  }
+  .moon-phase:hover svg {
+    filter: drop-shadow(0 0 14px rgba(200, 0, 90, 0.4));
+  }
+  .moon-phase.is-current svg {
+    filter: drop-shadow(0 0 16px rgba(244, 236, 216, 0.45));
+  }
+  .moon-phase.is-complete svg .moon-lit {
+    fill: var(--blush);
+    opacity: 0.9;
+  }
+
+  .moon-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 0 26px;
+  }
+  .moon-label {
+    font-family: 'Amiri', serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--hush);
+    width: 24px;
+    text-align: center;
+    transition: color 0.4s ease;
+  }
+  .moon-label.is-current { color: var(--moon); }
+  .moon-label.is-complete { color: var(--blush); }
+
+  /* ───── WEEK CONTENT ───── */
+  .weeks-stage { position: relative; }
+
+  .week {
+    display: none;
+    animation: weekFadeIn 0.6s ease;
+  }
+  .week.is-active { display: block; }
+
+  @keyframes weekFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .week-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .week-number {
+    font-family: 'Cormorant Upright', serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.6em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 14px;
+  }
+  .week-number .ar {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    letter-spacing: 0;
+    margin-left: 6px;
+    vertical-align: -1px;
+  }
+
+  .week-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--moon);
+    margin-bottom: 10px;
+  }
+
+  .week-dates {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--whisper);
+  }
+
+  /* Reading Card */
+  .card {
+    background: linear-gradient(180deg,
+      rgba(42, 47, 71, 0.4) 0%, rgba(32, 37, 58, 0.6) 100%);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 44px 40px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(12px);
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 14px; left: 14px; right: 14px; bottom: 14px;
+    border: 1px solid var(--line-soft);
+    pointer-events: none;
+    border-radius: 1px;
+  }
+
+  .card-label {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-label::before, .card-label::after {
+    content: '';
+    height: 1px;
+    background: var(--line);
+    flex: 1;
+    max-width: 40px;
+  }
+
+  .reading-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-pale);
+    margin-bottom: 8px;
+  }
+
+  .reading-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--moon);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .reading-meta {
+    font-family: 'Inria Sans', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--whisper);
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .reading-description {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(244, 236, 216, 0.85);
+    margin-bottom: 24px;
+  }
+  .reading-description em {
+    color: var(--blush);
+    font-style: italic;
+  }
+
+  .reading-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .reading-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(200, 0, 90, 0.05);
+    border: 1px solid rgba(200, 0, 90, 0.25);
+    color: var(--moon);
+    text-decoration: none;
+    font-family: 'Cormorant Upright', serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    transition: all 0.3s ease;
+  }
+  .reading-link:hover {
+    background: rgba(200, 0, 90, 0.12);
+    border-color: var(--blush);
+    transform: translateY(-1px);
+  }
+  .reading-link::before {
+    content: '✦';
+    color: var(--blush);
+    font-size: 9px;
+  }
+
+  /* Poems block */
+  .poems-block {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .poem {
+    margin-bottom: 36px;
+  }
+  .poem:last-child { margin-bottom: 0; }
+  .poem-number {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 8px;
+  }
+  .poem-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--moon);
+    margin-bottom: 16px;
+  }
+  .poem-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.85;
+    color: rgba(244, 236, 216, 0.92);
+    padding-left: 18px;
+    border-left: 1px solid rgba(200, 0, 90, 0.3);
+    font-style: italic;
+  }
+  .poem-attribution {
+    font-family: 'Inria Sans', sans-serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--hush);
+    margin-top: 10px;
+  }
+
+  /* Question */
+  .question-block {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line-soft);
+    text-align: center;
+  }
+  .question-label {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 18px;
+  }
+  .question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--moon);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* The Ritual */
+  .ritual { margin-top: 24px; }
+  .ritual-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .ritual-label {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--whisper);
+    margin-bottom: 6px;
+  }
+  .ritual-instruction {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--hush);
+  }
+
+  .lines-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 640px) {
+    .lines-grid { grid-template-columns: 1fr; }
+  }
+
+  .line-card {
+    background: rgba(22, 26, 44, 0.5);
+    border: 1px solid var(--line);
+    padding: 26px 24px 20px;
+  }
+  .line-card-label {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--whisper);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .line-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--moon);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    min-height: 70px;
+    text-align: center;
+  }
+  .line-input::placeholder {
+    color: var(--hush);
+    font-style: italic;
+  }
+
+  .discussion {
+    margin-top: 18px;
+    background: rgba(22, 26, 44, 0.5);
+    border: 1px solid var(--line);
+    padding: 28px 30px 24px;
+  }
+  .discussion-label {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--whisper);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .discussion-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--moon);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    min-height: 100px;
+  }
+  .discussion-input::placeholder {
+    color: var(--hush);
+    font-style: italic;
+  }
+
+  .week-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding: 0 4px;
+  }
+  .saved-status {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--hush);
+    transition: color 0.4s ease;
+  }
+  .saved-status.visible { color: var(--teal-pale); }
+  .complete-toggle {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--whisper);
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .complete-toggle:hover {
+    border-color: var(--blush);
+    color: var(--blush);
+  }
+  .complete-toggle.is-complete {
+    border-color: var(--blush);
+    color: var(--blush);
+    background: rgba(200, 0, 90, 0.06);
+  }
+
+  /* Navigation */
+  .week-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    gap: 20px;
+  }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--moon);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .nav-btn:hover:not(:disabled) {
+    border-color: var(--blush);
+    color: var(--blush);
+  }
+  .nav-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+  .nav-btn .arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 50px;
+    border-top: 1px solid var(--line);
+    color: var(--hush);
+  }
+  footer .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--whisper);
+    max-width: 460px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+  }
+  footer .attribution {
+    font-family: 'Cormorant Upright', serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--hush);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: reveal 0.9s ease forwards;
+  }
+  @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+  .reveal.d1 { animation-delay: 0.1s; }
+  .reveal.d2 { animation-delay: 0.3s; }
+  .reveal.d3 { animation-delay: 0.5s; }
+  .reveal.d4 { animation-delay: 0.7s; }
+
+  @media (max-width: 640px) {
+    .container { padding: 50px 22px 70px; }
+    .card { padding: 30px 24px; }
+    .card::before { top: 10px; left: 10px; right: 10px; bottom: 10px; }
+    .week-title { font-size: 28px; }
+    .question-text { font-size: 18px; }
+    .reading-title { font-size: 22px; }
+    .moon-tracker { padding: 24px 6px 22px; max-width: 100%; }
+    .moons { padding: 0 4px; }
+    .moon-thread { left: 28px; right: 28px; }
+    .moon-phase { width: 38px; height: 38px; }
+    .moon-labels { padding: 0 12px; }
+    .nav-btn { padding: 12px 18px; font-size: 14px; }
+    .poem-body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+  <header>
+    <div class="header-ornament reveal d1">
+      <span class="line"></span>
+      <span class="star">✦ ✦ ✦</span>
+      <span class="line"></span>
+    </div>
+    <div class="eyebrow reveal d1">May · Gariyasi & Roshni</div>
+    
+    <h1 class="reveal d2">Ishq <em>ki Intiha</em></h1>
+<div class="reveal d2" style="font-family: 'Amiri', serif; font-size: 22px; color: rgba(244,236,216,0.5); margin-top: -8px; margin-bottom: 18px; letter-spacing: 0.05em;">خبرم رسید</div>
+<p class="subtitle reveal d3">The extremes of love<br>Four readings on what it means to love well.</p>
+
+   
+    <div class="moon-tracker reveal d4">
+      <div class="moons">
+        <div class="moon-thread"></div>
+
+        <button class="moon-phase" data-week="1" aria-label="Week 1">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m1-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="60%" stop-color="#f4ecd8" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#f4ecd8" stop-opacity="0.18"/>
+              </radialGradient>
+              <radialGradient id="m1-lit" cx="35%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#fff7e0"/>
+                <stop offset="100%" stop-color="#e8dfc8"/>
+              </radialGradient>
+              <clipPath id="m1-clip"><circle cx="30" cy="30" r="20"/></clipPath>
+            </defs>
+            <circle cx="30" cy="30" r="28" fill="url(#m1-glow)"/>
+            <circle cx="30" cy="30" r="20" fill="#1a1d2e" stroke="rgba(244,236,216,0.18)" stroke-width="0.5"/>
+            <g clip-path="url(#m1-clip)">
+              <path class="moon-lit" d="M 30 10 A 20 20 0 0 1 30 50 A 14 20 0 0 0 30 10 Z" fill="url(#m1-lit)"/>
+            </g>
+            <circle cx="34" cy="22" r="0.8" fill="rgba(60,55,42,0.3)" opacity="0.6"/>
+            <circle cx="36" cy="34" r="1.2" fill="rgba(60,55,42,0.3)" opacity="0.5"/>
+          </svg>
+        </button>
+
+        <button class="moon-phase" data-week="2" aria-label="Week 2">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m2-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="60%" stop-color="#f4ecd8" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#f4ecd8" stop-opacity="0.18"/>
+              </radialGradient>
+              <radialGradient id="m2-lit" cx="35%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#fff7e0"/>
+                <stop offset="100%" stop-color="#e8dfc8"/>
+              </radialGradient>
+              <clipPath id="m2-clip"><circle cx="30" cy="30" r="20"/></clipPath>
+            </defs>
+            <circle cx="30" cy="30" r="28" fill="url(#m2-glow)"/>
+            <circle cx="30" cy="30" r="20" fill="#1a1d2e" stroke="rgba(244,236,216,0.18)" stroke-width="0.5"/>
+            <g clip-path="url(#m2-clip)">
+              <path class="moon-lit" d="M 30 10 A 20 20 0 0 1 30 50 Z" fill="url(#m2-lit)"/>
+            </g>
+            <circle cx="35" cy="20" r="1" fill="rgba(60,55,42,0.3)" opacity="0.6"/>
+            <circle cx="38" cy="33" r="1.5" fill="rgba(60,55,42,0.3)" opacity="0.5"/>
+            <circle cx="33" cy="40" r="0.8" fill="rgba(60,55,42,0.3)" opacity="0.5"/>
+          </svg>
+        </button>
+
+        <button class="moon-phase" data-week="3" aria-label="Week 3">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m3-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="60%" stop-color="#f4ecd8" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#f4ecd8" stop-opacity="0.2"/>
+              </radialGradient>
+              <radialGradient id="m3-lit" cx="40%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#fff7e0"/>
+                <stop offset="100%" stop-color="#e8dfc8"/>
+              </radialGradient>
+              <clipPath id="m3-clip"><circle cx="30" cy="30" r="20"/></clipPath>
+            </defs>
+            <circle cx="30" cy="30" r="28" fill="url(#m3-glow)"/>
+            <circle cx="30" cy="30" r="20" fill="#1a1d2e" stroke="rgba(244,236,216,0.18)" stroke-width="0.5"/>
+            <g clip-path="url(#m3-clip)">
+              <path class="moon-lit" d="M 30 10 A 20 20 0 0 1 30 50 A 14 20 0 0 1 30 10 Z" fill="url(#m3-lit)"/>
+            </g>
+            <circle cx="22" cy="22" r="1" fill="rgba(60,55,42,0.3)" opacity="0.5"/>
+            <circle cx="34" cy="20" r="0.8" fill="rgba(60,55,42,0.3)" opacity="0.6"/>
+            <circle cx="38" cy="32" r="1.4" fill="rgba(60,55,42,0.3)" opacity="0.5"/>
+            <circle cx="28" cy="38" r="1" fill="rgba(60,55,42,0.3)" opacity="0.5"/>
+          </svg>
+        </button>
+
+        <button class="moon-phase" data-week="4" aria-label="Week 4">
+          <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m4-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="55%" stop-color="#f4ecd8" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#f4ecd8" stop-opacity="0.28"/>
+              </radialGradient>
+              <radialGradient id="m4-lit" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fff7e0"/>
+                <stop offset="80%" stop-color="#e8dfc8"/>
+                <stop offset="100%" stop-color="#d4c8a8"/>
+              </radialGradient>
+            </defs>
+            <circle cx="30" cy="30" r="29" fill="url(#m4-glow)"/>
+            <circle class="moon-lit" cx="30" cy="30" r="20" fill="url(#m4-lit)"/>
+            <circle cx="22" cy="22" r="1.2" fill="rgba(60,55,42,0.25)" opacity="0.6"/>
+            <circle cx="34" cy="20" r="0.9" fill="rgba(60,55,42,0.25)" opacity="0.6"/>
+            <circle cx="38" cy="30" r="1.5" fill="rgba(60,55,42,0.25)" opacity="0.55"/>
+            <circle cx="28" cy="36" r="1.3" fill="rgba(60,55,42,0.25)" opacity="0.6"/>
+            <circle cx="20" cy="34" r="0.8" fill="rgba(60,55,42,0.25)" opacity="0.6"/>
+            <circle cx="32" cy="42" r="1" fill="rgba(60,55,42,0.25)" opacity="0.5"/>
+            <circle cx="40" cy="38" r="0.7" fill="rgba(60,55,42,0.25)" opacity="0.5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="moon-labels">
+        <span class="moon-label" data-week-label="1">١</span>
+        <span class="moon-label" data-week-label="2">٢</span>
+        <span class="moon-label" data-week-label="3">٣</span>
+        <span class="moon-label" data-week-label="4">٤</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="weeks-stage">
+
+    <!-- ═══ WEEK 1 ═══ -->
+    <section class="week" data-week-content="1">
+      <div class="week-header">
+        <div class="week-number">Week One <span class="ar">١</span></div>
+        <h2 class="week-title">Love as a Practice,<br>Not a Feeling</h2>
+        <div class="week-dates">May 5 — May 11</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">The Reading</div>
+        <div class="reading-author">bell hooks</div>
+        <div class="reading-title">All About Love — Chapter 1, "Clarity: Give Love Words"</div>
+        <div class="reading-meta">approximately 12 pages · 20 minutes · pages 3–14 of the PDF</div>
+        
+        <div class="reading-links">
+          <a class="reading-link" href="https://dn790000.ca.archive.org/0/items/all-about-love-new-visions-bell/All-About-Love-New-Visions-Bell.pdf" target="_blank" rel="noopener">Full Book PDF</a>
+          <a class="reading-link" href="https://static1.squarespace.com/static/5a354481a9db0961249f52ec/t/60fa4c3762b02922657637e9/1627016251338/hooks+-+All+About+Love.pdf" target="_blank" rel="noopener">Alternate PDF</a>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">The Question</div>
+          <p class="question-text">Where in your life have you been confusing the feeling of love with the practice of it?</p>
+        </div>
+      </div>
+
+      <div class="ritual">
+        <div class="ritual-header">
+          <div class="ritual-label">The Ritual</div>
+          <div class="ritual-instruction">Before we speak — the one line that struck.</div>
+        </div>
+        <div class="lines-grid">
+          <div class="line-card">
+            <div class="line-card-label">Gariyasi</div>
+            <textarea class="line-input" data-key="w1-line-g" placeholder="The line that caught me…"></textarea>
+          </div>
+          <div class="line-card">
+            <div class="line-card-label">Roshni</div>
+            <textarea class="line-input" data-key="w1-line-r" placeholder="The line that caught me…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="discussion">
+        <div class="discussion-label">After the Conversation</div>
+        <textarea class="discussion-input" data-key="w1-discussion" placeholder="A few notes from where we ended up…"></textarea>
+      </div>
+
+      <div class="week-actions">
+        <span class="saved-status" data-status="w1">held</span>
+        <button class="complete-toggle" data-week="1">Mark as read</button>
+      </div>
+    </section>
+
+    <!-- ═══ WEEK 2 ═══ -->
+    <section class="week" data-week-content="2">
+      <div class="week-header">
+        <div class="week-number">Week Two <span class="ar">٢</span></div>
+        <h2 class="week-title">Love as<br>Erotic Power</h2>
+        <div class="week-dates">May 12 — May 18</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">The Reading</div>
+        <div class="reading-author">Audre Lorde</div>
+        <div class="reading-title">Uses of the Erotic: The Erotic as Power</div>
+        <div class="reading-meta">approximately 7 pages · read twice · 25 minutes</div>
+        
+        <div class="reading-links">
+          <a class="reading-link" href="https://stilluntitledproject.wordpress.com/wp-content/uploads/2014/11/audre-lorde-sister-outsider-the-uses-of-the-erotic-1978.pdf" target="_blank" rel="noopener">Full Essay PDF</a>
+          <a class="reading-link" href="https://uk.sagepub.com/sites/default/files/upm-binaries/11881_Chapter_5.pdf" target="_blank" rel="noopener">Alternate PDF</a>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">The Question</div>
+          <p class="question-text">Lorde says the erotic is a measure — once you've felt deep joy, you can no longer settle for less. What in your life would have to change if you took that seriously?</p>
+        </div>
+      </div>
+
+      <div class="ritual">
+        <div class="ritual-header">
+          <div class="ritual-label">The Ritual</div>
+          <div class="ritual-instruction">Before we speak — the one line that struck.</div>
+        </div>
+        <div class="lines-grid">
+          <div class="line-card">
+            <div class="line-card-label">Gariyasi</div>
+            <textarea class="line-input" data-key="w2-line-g" placeholder="The line that caught me…"></textarea>
+          </div>
+          <div class="line-card">
+            <div class="line-card-label">Roshni</div>
+            <textarea class="line-input" data-key="w2-line-r" placeholder="The line that caught me…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="discussion">
+        <div class="discussion-label">After the Conversation</div>
+        <textarea class="discussion-input" data-key="w2-discussion" placeholder="A few notes from where we ended up…"></textarea>
+      </div>
+
+      <div class="week-actions">
+        <span class="saved-status" data-status="w2">held</span>
+        <button class="complete-toggle" data-week="2">Mark as read</button>
+      </div>
+    </section>
+
+    <!-- ═══ WEEK 3 ═══ -->
+    <section class="week" data-week-content="3">
+      <div class="week-header">
+        <div class="week-number">Week Three <span class="ar">٣</span></div>
+        <h2 class="week-title">Love as Devotion,<br>When the Beloved is Gone</h2>
+        <div class="week-dates">May 19 — May 25</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">The Reading</div>
+        <div class="reading-author">Mirabai · Rumi · Kabir</div>
+        <div class="reading-title">Three poems on longing as its own kind of love</div>
+        <div class="reading-meta">read each one three times · for sense, aloud, for the line that catches · 30 minutes</div>
+        
+        <div class="reading-links">
+          <a class="reading-link" href="https://kalampedia.org/2022/02/14/mirabais-poems-on-love-and-devotion/" target="_blank" rel="noopener">More Mirabai</a>
+          <a class="reading-link" href="https://littlethingsaboutmeeh.files.wordpress.com/2016/05/coleman-barks-the-essential-rumi.pdf" target="_blank" rel="noopener">Essential Rumi PDF</a>
+          <a class="reading-link" href="https://www.holybooks.com/wp-content/uploads/Songs-of-Kabir-by-Tagore.pdf" target="_blank" rel="noopener">Songs of Kabir PDF</a>
+        </div>
+
+        <div class="poems-block">
+          <div class="poem">
+            <div class="poem-number">i · Mirabai</div>
+            <div class="poem-title">It's True, I Went to the Market</div>
+            <div style="font-family: 'Amiri', serif; font-size: 18px; color: rgba(244,236,216,0.45); margin-top: -10px; margin-bottom: 16px;">हाँ मैं हाट गई थी · हाں میں ہاٹ گئی تھی</div>
+              It's true, I went to the market.<br>
+              My friend, I did not steal Hari, I did not take him by force,<br>
+              He is mine from another birth, a thing won long ago.<br>
+              Mira says: The Dark One is my husband now —<br>
+              Be with me when I lie down; you promised me this in an earlier life.
+            </div>
+            <div class="poem-attribution">trans. Robert Bly & Jane Hirshfield</div>
+          </div>
+
+          <div class="poem">
+            <div class="poem-number">ii · Rumi</div>
+            <div class="poem-title">Love Dogs</div>
+            <div style="font-family: 'Amiri', serif; font-size: 18px; color: rgba(244,236,216,0.45); margin-top: -10px; margin-bottom: 16px;">سگانِ عشق · इश्क़ के कुत्ते</div>
+            <div class="poem-body">
+              One night a man was crying, "Allah, Allah!"<br>
+              His lips grew sweet with the praising, until a cynic said,<br>
+              "So! I have heard you calling out, but have you ever<br>
+              gotten any response?"<br><br>
+
+              The man had no answer to that. He quit praying<br>
+              and fell into a confused sleep.<br><br>
+
+              He dreamed he saw Khidr, the guide of souls,<br>
+              in a thick, green foliage.<br>
+              "Why did you stop praising?"<br>
+              "Because I've never heard anything back."<br>
+              "This longing you express is the return message."<br><br>
+
+              The grief you cry out from draws you toward union.<br>
+              Your pure sadness that wants help is the secret cup.<br><br>
+
+              Listen to the moan of a dog for its master.<br>
+              That whining is the connection.<br><br>
+
+              There are love dogs no one knows the names of.<br>
+              Give your life to be one of them.
+            </div>
+            <div class="poem-attribution">trans. Coleman Barks</div>
+          </div>
+
+          <div class="poem">
+            <div class="poem-number">iii · Kabir</div>
+            <div class="poem-title">The Moon Shines in My Body</div>
+            <div style="font-family: 'Amiri', serif; font-size: 18px; color: rgba(244,236,216,0.45); margin-top: -10px; margin-bottom: 16px;">चाँद झलके इस घट माहीं · چاند جھلکے اس گھٹ ماہیں</div>
+            <div class="poem-body">
+              The moon shines in my body, but my blind eyes cannot see it:<br>
+              The moon is within me, and so is the sun.<br>
+              The unstruck drum of Eternity is sounded within me;<br>
+              but my deaf ears cannot hear it.<br><br>
+
+              So long as man clamours for the I and the Mine,<br>
+              his works are as naught:<br>
+              When all love of the I and the Mine is dead,<br>
+              then the work of the Lord is done.<br><br>
+
+              For work has no other aim than the getting of knowledge:<br>
+              When that comes, then work is put away.<br><br>
+
+              The flower blooms for the fruit: when the fruit comes,<br>
+              the flower withers.
+            </div>
+            <div class="poem-attribution">trans. Rabindranath Tagore</div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">The Question</div>
+          <p class="question-text">In all three poems, the beloved is unreachable — and the speaker keeps loving anyway. What is the longing for, when it is no longer for them?</p>
+        </div>
+      </div>
+
+      <div class="ritual">
+        <div class="ritual-header">
+          <div class="ritual-label">The Ritual</div>
+          <div class="ritual-instruction">Before we speak — the one line that struck.</div>
+        </div>
+        <div class="lines-grid">
+          <div class="line-card">
+            <div class="line-card-label">Gariyasi</div>
+            <textarea class="line-input" data-key="w3-line-g" placeholder="The line that caught me…"></textarea>
+          </div>
+          <div class="line-card">
+            <div class="line-card-label">Roshni</div>
+            <textarea class="line-input" data-key="w3-line-r" placeholder="The line that caught me…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="discussion">
+        <div class="discussion-label">After the Conversation</div>
+        <textarea class="discussion-input" data-key="w3-discussion" placeholder="A few notes from where we ended up…"></textarea>
+      </div>
+
+      <div class="week-actions">
+        <span class="saved-status" data-status="w3">held</span>
+        <button class="complete-toggle" data-week="3">Mark as read</button>
+      </div>
+    </section>
+
+    <!-- ═══ WEEK 4 ═══ -->
+    <section class="week" data-week-content="4">
+      <div class="week-header">
+        <div class="week-number">Week Four <span class="ar">٤</span></div>
+        <h2 class="week-title">Love as<br>Political</h2>
+        <div class="week-dates">May 26 — June 1</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">The Reading</div>
+        <div class="reading-author">James Baldwin</div>
+        <div class="reading-title">The Fire Next Time — "My Dungeon Shook"</div>
+        <div class="reading-meta">approximately 8 pages · 20 minutes</div>
+        
+        <div class="reading-links">
+          <a class="reading-link" href="https://progressive.org/magazine/letter-nephew/" target="_blank" rel="noopener">Read at The Progressive</a>
+          <a class="reading-link" href="https://www.historyisaweapon.com/defcon1/baldwindungeonshook.html" target="_blank" rel="noopener">Full Letter Online</a>
+          <a class="reading-link" href="https://criticaldiversity.files.wordpress.com/2017/12/my-dungeon-shook-baldwin.pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">The Question</div>
+          <p class="question-text">Baldwin says love requires us to take off masks. What's a mask you wear, even with people you love — and what would it cost to take it off?</p>
+        </div>
+      </div>
+
+      <div class="ritual">
+        <div class="ritual-header">
+          <div class="ritual-label">The Ritual</div>
+          <div class="ritual-instruction">Before we speak — the one line that struck.</div>
+        </div>
+        <div class="lines-grid">
+          <div class="line-card">
+            <div class="line-card-label">Gariyasi</div>
+            <textarea class="line-input" data-key="w4-line-g" placeholder="The line that caught me…"></textarea>
+          </div>
+          <div class="line-card">
+            <div class="line-card-label">Roshni</div>
+            <textarea class="line-input" data-key="w4-line-r" placeholder="The line that caught me…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="discussion">
+        <div class="discussion-label">After the Conversation</div>
+        <textarea class="discussion-input" data-key="w4-discussion" placeholder="A few notes from where we ended up…"></textarea>
+      </div>
+
+      <div class="week-actions">
+        <span class="saved-status" data-status="w4">held</span>
+        <button class="complete-toggle" data-week="4">Mark as read</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="week-nav">
+    <button class="nav-btn" id="prev-btn"><span class="arrow">←</span> previous</button>
+    <button class="nav-btn" id="next-btn">next <span class="arrow">→</span></button>
+  </div>
+
+  <footer>
+    <p class="quote">"Love takes off the masks that we fear we cannot live without and know we cannot live within."</p>
+    <p class="attribution">James Baldwin</p>
+  </footer>
+
+</div>
+
+<script>
+  const memoryStore = {};
+  const storage = {
+    get(key) {
+      try { return localStorage.getItem(key); }
+      catch (e) { return memoryStore[key] || null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); }
+      catch (e) { memoryStore[key] = value; }
+    }
+  };
+
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const saved = storage.get('reading-' + el.dataset.key);
+    if (saved) el.value = saved;
+  });
+
+  let saveTimers = {};
+  document.querySelectorAll('[data-key]').forEach(el => {
+    el.addEventListener('input', () => {
+      const key = el.dataset.key;
+      const week = key.match(/w(\d)/)[1];
+      const statusEl = document.querySelector(`[data-status="w${week}"]`);
+
+      storage.set('reading-' + key, el.value);
+
+      if (statusEl) {
+        clearTimeout(saveTimers[week]);
+        statusEl.textContent = 'held just now';
+        statusEl.classList.add('visible');
+        saveTimers[week] = setTimeout(() => {
+          statusEl.classList.remove('visible');
+          statusEl.textContent = 'held';
+        }, 2400);
+      }
+    });
+
+    if (el.tagName === 'TEXTAREA') {
+      const autosize = () => {
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+      };
+      el.addEventListener('input', autosize);
+      setTimeout(autosize, 100);
+    }
+  });
+
+  let currentWeek = 1;
+
+  (function determineStartWeek() {
+    const now = new Date();
+    const may2026 = now.getFullYear() === 2026 && now.getMonth() === 4;
+    if (may2026) {
+      const day = now.getDate();
+      if (day >= 26) currentWeek = 4;
+      else if (day >= 19) currentWeek = 3;
+      else if (day >= 12) currentWeek = 2;
+      else currentWeek = 1;
+    }
+  })();
+
+  function showWeek(week) {
+    currentWeek = week;
+    document.querySelectorAll('.week').forEach(w => {
+      w.classList.toggle('is-active', w.dataset.weekContent === String(week));
+    });
+    document.querySelectorAll('.moon-phase').forEach(m => {
+      m.classList.toggle('is-current', m.dataset.week === String(week));
+    });
+    document.querySelectorAll('.moon-label').forEach(l => {
+      l.classList.toggle('is-current', l.dataset.weekLabel === String(week));
+    });
+    document.getElementById('prev-btn').disabled = (week === 1);
+
+    const nextBtn = document.getElementById('next-btn');
+    if (week === 4) {
+      nextBtn.disabled = true;
+      nextBtn.innerHTML = '<span style="font-style: italic; opacity: 0.7;">to be continued</span>';
+    } else {
+      nextBtn.disabled = false;
+      nextBtn.innerHTML = 'next <span class="arrow">→</span>';
+    }
+
+    const stage = document.querySelector('.weeks-stage');
+    if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('.moon-phase').forEach(moon => {
+    moon.addEventListener('click', () => {
+      showWeek(parseInt(moon.dataset.week));
+    });
+  });
+
+  document.getElementById('prev-btn').addEventListener('click', () => {
+    if (currentWeek > 1) showWeek(currentWeek - 1);
+  });
+  document.getElementById('next-btn').addEventListener('click', () => {
+    if (currentWeek < 4) showWeek(currentWeek + 1);
+  });
+
+  function toggleComplete(week) {
+    const key = 'reading-w' + week + '-complete';
+    const isComplete = storage.get(key) === 'true';
+    storage.set(key, isComplete ? 'false' : 'true');
+    refreshCompletion();
+  }
+
+  function refreshCompletion() {
+    [1, 2, 3, 4].forEach(week => {
+      const isComplete = storage.get('reading-w' + week + '-complete') === 'true';
+      const button = document.querySelector(`.complete-toggle[data-week="${week}"]`);
+      const moon = document.querySelector(`.moon-phase[data-week="${week}"]`);
+      const label = document.querySelector(`.moon-label[data-week-label="${week}"]`);
+
+      if (button) {
+        if (isComplete) {
+          button.classList.add('is-complete');
+          button.textContent = 'Read together ✦';
+        } else {
+          button.classList.remove('is-complete');
+          button.textContent = 'Mark as read';
+        }
+      }
+      if (moon) moon.classList.toggle('is-complete', isComplete);
+      if (label) label.classList.toggle('is-complete', isComplete);
+    });
+  }
+
+  document.querySelectorAll('.complete-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      toggleComplete(parseInt(btn.dataset.week));
+    });
+  });
+
+  refreshCompletion();
+  showWeek(currentWeek);
+</script>
+
+</body>
+</html>
